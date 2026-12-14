@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <meta name="description" content="Pick the appliances in your dorm kitchen and get meals you can actually make, a weekly plan, and a grocery list sorted by where it gets stored.">
+        <meta name="author" content="Navya">
+        <title>Zap &amp; Plan | Microwave meal planner</title>
+        <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+        <!-- Bootstrap v5.3.8 -->
+        <!-- LOAD BOOTSTRAP CSS - DO NOT DELETE -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <!-- END LOADING BOOTSTRAP CSS -->
+
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+        <!-- Custom styles -->
+        <link href="style.css" rel="stylesheet">
+        <!--
+AI Use Disclosure:
+Tool(s): Claude
+Purpose: Suggested the redesign direction (microwave-only meal planner), the page layout on the single-page scroller template, the visual refresh, and the starter HTML, CSS, and JavaScript.
+Human Role: I used my own Project 4 content and design, and only kept the parts of the suggested code that fit what I wanted. I rewrote the hero section and the grocery list, skipped some stuff it gave me and fixed my own errors, and tested the page in the browser (at phone, tablet, and desktop widths) and the W3C Validator myself.
+-->
+    </head>
+    <body id="page-top">
+        <!-- Navigation-->
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+            <div class="container px-4">
+                <a class="navbar-brand" href="#page-top"><i class="bi bi-lightning-charge-fill brand-bolt" aria-hidden="true"></i> Zap &amp; Plan</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+                <div class="collapse navbar-collapse" id="navbarResponsive">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="#equipment">Appliances</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#meals">Meals</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#week">My week</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#grocery">Groceries</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Header-->
+        <header class="hero text-white">
+            <div class="container px-4">
+                <div class="hero-copy">
+                    <h1>Real meals from a microwave and a mini fridge.</h1>
+                    <p class="lead">Tell Zap &amp; Plan what is in your dorm kitchen. It only shows meals you can actually make, then sorts your grocery list by where each item gets stored.</p>
+                    <a class="btn btn-lg btn-accent" href="#equipment">Pick your appliances</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Step 1: equipment -->
+        <section id="equipment">
+            <div class="container px-4">
+                <div class="step-heading">
+                    <span class="step-num" aria-hidden="true">1</span>
+                    <div>
+                        <h2>What is in your kitchen?</h2>
+                        <p class="step-sub">Tap everything you have. The meals below update right away.</p>
+                    </div>
+                </div>
+
+                <fieldset>
+                    <legend class="visually-hidden">Appliances you have</legend>
+                    <div class="d-flex flex-wrap gap-3">
+                        <div>
+                            <input type="checkbox" class="btn-check" id="eq-microwave" value="microwave" autocomplete="off" checked>
+                            <label class="btn equip-chip" for="eq-microwave"><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i> Microwave</label>
+                        </div>
+                        <div>
+                            <input type="checkbox" class="btn-check" id="eq-fridge" value="fridge" autocomplete="off" checked>
+                            <label class="btn equip-chip" for="eq-fridge"><i class="bi bi-snow" aria-hidden="true"></i> Mini fridge</label>
+                        </div>
+                        <div>
+                            <input type="checkbox" class="btn-check" id="eq-kettle" value="kettle" autocomplete="off">
+                            <label class="btn equip-chip" for="eq-kettle"><i class="bi bi-cup-hot" aria-hidden="true"></i> Electric kettle</label>
+                        </div>
+                        <div>
+                            <input type="checkbox" class="btn-check" id="eq-toaster" value="toaster" autocomplete="off">
+                            <label class="btn equip-chip" for="eq-toaster"><i class="bi bi-fire" aria-hidden="true"></i> Toaster</label>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </section>
+
+        <!-- Step 2: meals -->
+        <section id="meals" class="section-alt">
+            <div class="container px-4">
+                <div class="step-heading">
+                    <span class="step-num" aria-hidden="true">2</span>
+                    <div>
+                        <h2>Meals that fit your kitchen</h2>
+                        <p class="step-sub" id="meal-count" aria-live="polite"></p>
+                    </div>
+                </div>
+                <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4" id="meal-grid"></div>
+            </div>
+        </section>
+
+        <!-- Step 3: week -->
+        <section id="week">
+            <div class="container px-4">
+                <div class="step-heading">
+                    <span class="step-num" aria-hidden="true">3</span>
+                    <div>
+                        <h2>Your week</h2>
+                        <p class="step-sub">Anything you add shows up here and in your grocery list.</p>
+                    </div>
+                </div>
+
+                <p class="visually-hidden" id="status" role="status"></p>
+
+                <div class="card week-card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table align-middle meal-table mb-0" id="week-table">
+                                <caption>Planned meals by day</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Day</th>
+                                        <th scope="col">Breakfast</th>
+                                        <th scope="col">Lunch</th>
+                                        <th scope="col">Dinner</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">Monday</th>
+                                        <td data-label="Breakfast" id="cell-monday-breakfast">Not planned</td>
+                                        <td data-label="Lunch" id="cell-monday-lunch">Not planned</td>
+                                        <td data-label="Dinner" id="cell-monday-dinner">Not planned</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Tuesday</th>
+                                        <td data-label="Breakfast" id="cell-tuesday-breakfast">Not planned</td>
+                                        <td data-label="Lunch" id="cell-tuesday-lunch">Not planned</td>
+                                        <td data-label="Dinner" id="cell-tuesday-dinner">Not planned</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Wednesday</th>
+                                        <td data-label="Breakfast" id="cell-wednesday-breakfast">Not planned</td>
+                                        <td data-label="Lunch" id="cell-wednesday-lunch">Not planned</td>
+                                        <td data-label="Dinner" id="cell-wednesday-dinner">Not planned</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Thursday</th>
+                                        <td data-label="Breakfast" id="cell-thursday-breakfast">Not planned</td>
+                                        <td data-label="Lunch" id="cell-thursday-lunch">Not planned</td>
+                                        <td data-label="Dinner" id="cell-thursday-dinner">Not planned</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Friday</th>
+                                        <td data-label="Breakfast" id="cell-friday-breakfast">Not planned</td>
+                                        <td data-label="Lunch" id="cell-friday-lunch">Not planned</td>
+                                        <td data-label="Dinner" id="cell-friday-dinner">Not planned</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Saturday</th>
+                                        <td data-label="Breakfast" id="cell-saturday-breakfast">Not planned</td>
+                                        <td data-label="Lunch" id="cell-saturday-lunch">Not planned</td>
+                                        <td data-label="Dinner" id="cell-saturday-dinner">Not planned</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Sunday</th>
+                                        <td data-label="Breakfast" id="cell-sunday-breakfast">Not planned</td>
+                                        <td data-label="Lunch" id="cell-sunday-lunch">Not planned</td>
+                                        <td data-label="Dinner" id="cell-sunday-dinner">Not planned</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 4: grocery list -->
+        <section id="grocery" class="section-alt">
+            <div class="container px-4">
+                <div class="step-heading">
+                    <span class="step-num" aria-hidden="true">4</span>
+                    <div>
+                        <h2>Your grocery list</h2>
+                        <p class="step-sub">Sorted by where it goes when you get home. Check items off as you shop.</p>
+                    </div>
+                </div>
+
+                <div class="row g-4 mb-4" id="grocery-groups"></div>
+
+                <div class="card add-item-card">
+                    <div class="card-body">
+                        <h3 class="h5 mb-3">Add your own item</h3>
+                        <form id="add-item-form">
+                            <div class="row g-3 align-items-end">
+                                <div class="col-md-5">
+                                    <label for="new-item" class="form-label">Item name</label>
+                                    <input type="text" class="form-control" id="new-item" name="new-item" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="new-item-store" class="form-label">Where it is stored</label>
+                                    <select class="form-select" id="new-item-store" name="new-item-store">
+                                        <option value="fridge">Fridge</option>
+                                        <option value="freezer">Freezer</option>
+                                        <option value="pantry" selected>Pantry</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3 d-grid">
+                                    <button type="submit" class="btn btn-primary">Add to list</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer-->
+        <footer class="site-footer py-5">
+            <div class="container px-4"><p class="m-0 text-center">Zap &amp; Plan, a student project by Navya</p></div>
+        </footer>
+
+        <!-- Add to week dialog -->
+        <div class="modal fade" id="addModal" tabindex="-1" aria-labelledby="addModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <form id="add-form">
+                        <div class="modal-header">
+                            <h2 class="modal-title fs-5" id="addModalLabel">Add to your week</h2>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <p class="fw-bold" id="modal-meal-name"></p>
+                            <div class="mb-3">
+                                <label for="modal-day" class="form-label">Day</label>
+                                <select class="form-select" id="modal-day" name="modal-day">
+                                    <option value="monday">Monday</option>
+                                    <option value="tuesday">Tuesday</option>
+                                    <option value="wednesday">Wednesday</option>
+                                    <option value="thursday">Thursday</option>
+                                    <option value="friday">Friday</option>
+                                    <option value="saturday">Saturday</option>
+                                    <option value="sunday">Sunday</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="modal-slot" class="form-label">Meal</label>
+                                <select class="form-select" id="modal-slot" name="modal-slot">
+                                    <option value="breakfast">Breakfast</option>
+                                    <option value="lunch">Lunch</option>
+                                    <option value="dinner">Dinner</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Add to week</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- LOAD BOOTSTRAP JAVASCRIPT - DO NOT DELETE -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+        <!-- END LOADING BOOTSTRAP JAVASCRIPT -->
+        <!-- JAVASCRIPT THAT MAKES THE SCROLLING MAGIC HAPPEN - DO NOT DELETE -->
+        <script src="js/scripts.js"></script>
+        <!-- END LOADING JAVASCRIPT -->
+        <!-- Zap & Plan app logic -->
+        <script src="js/app.js"></script>
+    </body>
+</html>
