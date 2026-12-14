@@ -1,0 +1,417 @@
+/* DO NOT DELETE THE body DECLARATION BELOW, BUT YOU MAY EDIT IT */
+
+body {
+    padding-top: 56px; /* Adjust based on your navbar height - this prevents the header from hiding behind the nav bar */
+}
+
+/* ADD YOUR CUSTOM CSS BELOW */
+
+/* tokens */
+:root {
+  --burgundy: #6d1230;
+  --burgundy-deep: #3b0a1a;
+  --cream: #fff7f2;
+  --blush: #fdeaf0;
+  --blush-mid: #fbd5e2;
+  --blush-line: #f1c4d3;
+  --orange: #f08a24;
+  --orange-dark: #b8530a;
+  --orange-tint: #fde3c8;
+  --ink: #2b1118;
+  --muted: #6b4a55;
+}
+
+/* base */
+body {
+  background-color: var(--cream);
+  color: var(--ink);
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+h1, h2, h3, .navbar-brand {
+  font-family: Fraunces, Georgia, "Times New Roman", serif;
+}
+
+h2 {
+  color: var(--burgundy);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 4vw, 2.1rem);
+  line-height: 1.15;
+  margin-bottom: 0.25rem;
+}
+
+h3 {
+  color: var(--burgundy);
+  font-weight: 600;
+}
+
+section {
+  padding: 4.5rem 0;
+  scroll-margin-top: 56px;
+}
+
+.section-alt {
+  background-color: var(--blush);
+}
+
+/* visible keyboard focus */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.btn-check:focus-visible + .btn {
+  outline: 3px solid var(--orange-dark);
+  outline-offset: 3px;
+}
+
+#mainNav :focus-visible,
+.hero :focus-visible,
+.site-footer :focus-visible {
+  outline-color: #ffffff;
+}
+
+/* navbar */
+#mainNav {
+  background-color: var(--burgundy);
+}
+
+#mainNav .navbar-brand {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.brand-bolt {
+  color: var(--orange);
+}
+
+#mainNav .nav-link {
+  font-weight: 600;
+}
+
+@media (min-width: 992px) {
+  #mainNav .nav-link {
+    border-bottom: 3px solid transparent;
+  }
+
+  #mainNav .nav-link.active {
+    border-bottom-color: var(--orange);
+  }
+}
+
+/* hero */
+.hero {
+  padding: 6rem 0 5.5rem;
+  background:
+    linear-gradient(rgba(59, 10, 26, 0.82), rgba(59, 10, 26, 0.82)),
+    url("assets/mealplan.jpg") center / cover no-repeat;
+}
+
+.hero-copy {
+  max-width: 40rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 6.5vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  margin-bottom: 1.25rem;
+}
+
+.hero .lead {
+  margin-bottom: 2rem;
+}
+
+.btn-accent {
+  background-color: var(--orange);
+  border: 2px solid var(--orange);
+  color: var(--burgundy-deep);
+  font-weight: 700;
+  border-radius: 50rem;
+  padding-left: 1.75rem;
+  padding-right: 1.75rem;
+}
+
+.btn-accent:hover {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: var(--burgundy);
+}
+
+/* step headings */
+.step-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.step-num {
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: var(--burgundy);
+  color: #ffffff;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  box-shadow: 0 0 0 5px var(--orange-tint);
+}
+
+.step-sub {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* forms */
+.form-label {
+  font-weight: 600;
+}
+
+.form-control,
+.form-select {
+  border: 2px solid #8c5a6a;
+}
+
+/* buttons */
+.btn {
+  font-weight: 600;
+}
+
+.btn-primary {
+  --bs-btn-bg: #6d1230;
+  --bs-btn-border-color: #6d1230;
+  --bs-btn-hover-bg: #f08a24;
+  --bs-btn-hover-border-color: #f08a24;
+  --bs-btn-hover-color: #3b0a1a;
+  --bs-btn-active-bg: #d9560b;
+  --bs-btn-active-border-color: #d9560b;
+  --bs-btn-active-color: #3b0a1a;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #6d1230;
+  --bs-btn-border-color: #6d1230;
+  --bs-btn-hover-bg: #6d1230;
+  --bs-btn-hover-border-color: #6d1230;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-active-bg: #6d1230;
+  --bs-btn-active-border-color: #6d1230;
+  --bs-btn-active-color: #ffffff;
+}
+
+/* equipment chips (the main interaction) */
+.equip-chip {
+  background-color: #ffffff;
+  border: 2px solid var(--burgundy);
+  border-radius: 50rem;
+  color: var(--burgundy);
+  font-size: 1.1rem;
+  padding: 0.7rem 1.4rem;
+}
+
+.equip-chip:hover {
+  background-color: var(--blush);
+  border-color: var(--burgundy);
+  color: var(--burgundy);
+}
+
+.btn-check:checked + .equip-chip {
+  background-color: var(--burgundy);
+  border-color: var(--burgundy);
+  color: #ffffff;
+}
+
+.btn-check:checked + .equip-chip::after {
+  content: "\2713";
+  margin-left: 0.5rem;
+  font-weight: 700;
+}
+
+/* cards */
+.card {
+  background-color: #fffdfc;
+  border: 1px solid var(--blush-line);
+  border-radius: 1rem;
+  box-shadow: 0 0.5rem 1.25rem rgba(109, 18, 48, 0.08);
+}
+
+.meal-card .card-body {
+  padding: 1.5rem;
+}
+
+.time-badge {
+  background-color: var(--orange-tint);
+  color: #7a3406;
+  font-weight: 700;
+  border-radius: 50rem;
+  white-space: nowrap;
+}
+
+.need-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: var(--blush-mid);
+  color: #4a0d22;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.2rem 0.65rem;
+  border-radius: 50rem;
+}
+
+.meal-ingredients {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.empty-note {
+  color: var(--muted);
+  margin: 0;
+}
+
+/* week table */
+caption {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+thead th {
+  background-color: var(--burgundy);
+  color: #ffffff;
+}
+
+tbody th {
+  background-color: var(--blush-mid);
+}
+
+.not-planned {
+  color: var(--muted);
+}
+
+.cell-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.remove-btn {
+  flex-shrink: 0;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: var(--burgundy);
+}
+
+.remove-btn:hover {
+  color: var(--orange-dark);
+}
+
+/* week table becomes stacked cards on phones */
+@media (max-width: 767.98px) {
+  .meal-table caption {
+    display: block;
+  }
+
+  .meal-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .meal-table,
+  .meal-table tbody,
+  .meal-table tr,
+  .meal-table th {
+    display: block;
+  }
+
+  .meal-table tbody tr {
+    margin-bottom: 1rem;
+    border: 1px solid var(--blush-line);
+    border-radius: 0.5rem;
+    overflow: hidden;
+  }
+
+  .meal-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .meal-table td::before {
+    content: attr(data-label);
+    font-weight: 700;
+  }
+}
+
+/* grocery list */
+.store-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.store-count {
+  margin-left: auto;
+  background-color: var(--orange-tint);
+  color: #7a3406;
+  border-radius: 50rem;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.grocery-check {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+}
+
+.grocery-check:checked {
+  background-color: var(--burgundy);
+  border-color: var(--burgundy);
+}
+
+.grocery-check:checked + span {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.item-note {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* footer */
+.site-footer {
+  background-color: var(--burgundy-deep);
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .equip-chip {
+    transition: none;
+  }
+}
+
+/* AI Use Disclosure:
+Tool(s): Claude
+Purpose: Suggested how to adapt my Project 4 CSS to work with Bootstrap, and for Project 5 suggested the mobile styles (stacked table, bigger grocery checkboxes, outline button, scroll padding).
+Human Role: The colors, fonts, and look are my own design. I used a bit of the suggested code, changed parts to fit what I wanted, and tested it myself.
+*/
